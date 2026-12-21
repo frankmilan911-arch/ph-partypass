@@ -1,6 +1,6 @@
 import { AppState, EmergencyNumber, GateStep, TripType, VettedRider } from '../types';
 
-export const STORAGE_KEY = 'ph_partypass_state_v2';
+export const STORAGE_KEY = 'ph_partypass_state_v3';
 
 export const NEIGHBORHOOD_OPTIONS = [
   'GRA Phase 2',
@@ -15,15 +15,15 @@ export const FILTER_OPTIONS = ['All', 'GRA', 'Peter Odili', 'Ada George', 'Rumuo
 
 export const INITIAL_STATE: AppState = {
   parent: {
-    name: '',
-    phone: '',
+    name: 'New Parent',
+    phone: '+234 800 000 0000',
     estateArea: 'Port Harcourt',
-    verificationLabel: 'Unverified Parent',
+    verificationLabel: 'Pending Verification',
     verifiedSince: 'New Member',
-    avatarUrl: '',
-    secondaryGuardianName: '',
-    secondaryGuardianPhone: '',
-    secondaryGuardianRelation: 'Emergency Contact',
+    avatarUrl: 'https://ui-avatars.com',
+    secondaryGuardianName: 'Emergency Contact',
+    secondaryGuardianPhone: '+234 800 000 0000',
+    secondaryGuardianRelation: 'Guardian',
   },
   children: [],
   parties: [],
@@ -103,7 +103,7 @@ export function buildWhatsAppSummary(state: AppState, singlePartyId?: string): s
   );
 
   if (approved.length === 0) {
-    return `PH PartyPass — ${state.parent.name || 'Parent'} (${state.parent.phone || 'No phone'}). No approved Gate Passes active right now.`;
+    return `PH PartyPass — ${state.parent.name} (${state.parent.phone}). No approved Gate Passes active right now.`;
   }
 
   const lines: string[] = [
