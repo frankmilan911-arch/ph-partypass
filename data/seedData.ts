@@ -1,6 +1,6 @@
 import { AppState, EmergencyNumber, GateStep, TripType, VettedRider } from '../types';
 
-export const STORAGE_KEY = 'ph_partypass_state_v4';
+export const STORAGE_KEY = 'ph_partypass_state_v6';
 
 export const NEIGHBORHOOD_OPTIONS = [
   'GRA Phase 2',
@@ -25,37 +25,13 @@ export const INITIAL_STATE: AppState = {
     secondaryGuardianPhone: '+234 800 000 0000',
     secondaryGuardianRelation: 'Guardian',
   },
-  children: [
-    {
-      id: 'child_1',
-      name: 'My Child (Edit in Profile)',
-      age: 8,
-      school: 'Port Harcourt',
-      medicalNotes: 'None',
-      hasCriticalAllergy: false,
-    },
-  ],
+  children: [],
   parties: [],
   carpools: [],
   riderDispatches: [],
 };
 
-export const VETTED_RIDERS: VettedRider[] = [
-  {
-    id: 'rider_default',
-    name: 'Verified Partner Driver',
-    role: 'Vetted Chauffeur',
-    phone: '+234 800 000 0000',
-    vehicle: 'Sedan',
-    vehicleColor: 'Silver',
-    plateNumber: 'PHC-000-AA',
-    baseArea: 'GRA Phase 2',
-    etaLabel: 'On Request',
-    estimatedFareNgn: 4000,
-    rating: '5.0',
-    completedTrips: 0,
-  },
-];
+export const VETTED_RIDERS: VettedRider[] = [];
 
 export function formatNaira(amount: number): string {
   return `₦${amount.toLocaleString('en-NG')}`;
