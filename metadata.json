@@ -1,0 +1,6 @@
+{
+  "name": "PH PartyPass",
+  "description": "Safe kids' party RSVP, vetted carpool coordination, and Gate PIN pickup verification for busy parents in Port Harcourt, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
